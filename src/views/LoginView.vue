@@ -35,7 +35,7 @@ async function submit() {
     <section class="login-aside">
       <div class="login-brand"><span class="brand-mark">
           <GraduationCap :size="23" />
-        </span>ENEM <b>Study</b></div>
+        </span>Ritmo <b>ENEM</b></div>
       <div class="login-illustration" aria-hidden="true">
         <div class="cover-card">
           <div class="cover-card-head">
@@ -71,7 +71,7 @@ async function submit() {
         <div class="login-mobile-cover">
           <div class="login-mobile-brand"><span class="brand-mark">
               <GraduationCap :size="22" />
-            </span>ENEM <b>Study</b></div>
+            </span>Ritmo <b>ENEM</b></div>
           <div class="login-mobile-cover-row">
             <div><span class="eyebrow">UM DIA DE CADA VEZ</span>
               <p>Seu espaço de estudos, do seu jeito.</p>
@@ -109,7 +109,7 @@ async function submit() {
           <LockKeyhole :size="14" /> Seus estudos são pessoais e ficam salvos neste dispositivo.
         </p>
       </div>
-      <div class="login-copyright">Feito para sua jornada até o ENEM <span>·</span> ENEM Study</div>
+      <div class="login-copyright">Feito para sua jornada até o ENEM <span>·</span> Ritmo ENEM</div>
     </section>
   </main>
 </template>

@@ -1,4 +1,4 @@
-const cacheName = 'enem-study-static-v2'
+const cacheName = 'ritmo-enem-static-v2'
 const offlinePage = '/offline.html'
 const staticFiles = [offlinePage, '/manifest.json', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/apple-touch-icon.png']
 
@@ -8,7 +8,7 @@ self.addEventListener('install', (event) => {
 })
 
 self.addEventListener('activate', (event) => {
-  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => key.startsWith('enem-study-static-') && key !== cacheName).map((key) => caches.delete(key)))))
+  event.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((key) => (key.startsWith('ritmo-enem-static-') || key.startsWith('enem-study-static-')) && key !== cacheName).map((key) => caches.delete(key)))))
   self.clients.claim()
 })
 

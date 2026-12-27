@@ -41,7 +41,7 @@ const pageTitle = computed(() => ({
   home: 'Seu espaço de estudos', studies: 'Matérias', planning: 'Planejamento', writing: 'Redação',
   tools: 'Ferramentas', questions: 'Questões e simulados', history: 'Sua evolução',
   library: 'Biblioteca de estudos', settings: 'Configurações'
-}[route.name] || 'ENEM Study'))
+}[route.name] || 'Ritmo ENEM'))
 
 const today = computed(() => new Intl.DateTimeFormat('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date()))
 const activeTimer = computed(() => data.studyTimer.running || data.readingTimer.running || data.pomodoro.running)
@@ -109,11 +109,11 @@ watch(() => route.path, () => { moreOpen.value = false })
 <template>
   <div class="app-frame">
     <aside class="sidebar">
-      <button class="brand" type="button" @click="navigate('/')" aria-label="ENEM Study, início">
+      <button class="brand" type="button" @click="navigate('/')" aria-label="Ritmo ENEM, início">
         <span class="brand-mark">
           <GraduationCap :size="23" />
         </span>
-        <span class="brand-name">ENEM <b>Study</b></span>
+        <span class="brand-name">Ritmo <b>ENEM</b></span>
       </button>
       <div class="side-caption">MENU PRINCIPAL</div>
       <nav class="side-nav" aria-label="Navegação principal">

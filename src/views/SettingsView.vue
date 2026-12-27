@@ -72,7 +72,7 @@ async function readImport(event) {
   if (file.size > 10 * 1024 * 1024) { error.value = 'O arquivo excede o limite de 10 MB.'; return }
   try {
     const validated = validateBackup(await file.text())
-    if (!validated) { error.value = 'Este arquivo não parece ser um backup válido do ENEM Study.'; return }
+    if (!validated) { error.value = 'Este arquivo não parece ser um backup válido do Ritmo ENEM.'; return }
     importData.value = validated
     pendingAction.value = 'import'
   } catch {
@@ -211,8 +211,8 @@ function executePendingAction() {
             <LogOut :size="16" /> Sair da conta
           </button>
         </article>
-        <article class="app-info-card"><span class="brand-mark"><span class="brand-mark-letter">E</span></span>
-          <div><b>ENEM Study</b><span>Seu espaço de preparação</span><small>Versão 1.0.0</small></div><span
+        <article class="app-info-card"><span class="brand-mark"><span class="brand-mark-letter">R</span></span>
+          <div><b>Ritmo ENEM</b><span>Seu espaço de preparação</span><small>Versão 1.0.2</small></div><span
             class="app-info-dot"></span>
         </article>
         <div class="settings-privacy-note">

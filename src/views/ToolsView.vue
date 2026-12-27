@@ -60,7 +60,7 @@ function advancePomodoro() {
   data.pomodoro.running = false
   data.pomodoro.deadline = null
   data.pomodoro.remainingSeconds = durationFor(data.pomodoro.mode)
-  if (data.settings.notifications && 'Notification' in window && Notification.permission === 'granted') new Notification('ENEM Study', { body: data.pomodoro.mode === 'focus' ? 'Sua pausa terminou. Hora de voltar ao foco.' : 'Bloco de foco concluído. Faça uma pausa.' })
+  if (data.settings.notifications && 'Notification' in window && Notification.permission === 'granted') new Notification('Ritmo ENEM', { body: data.pomodoro.mode === 'focus' ? 'Sua pausa terminou. Hora de voltar ao foco.' : 'Bloco de foco concluído. Faça uma pausa.' })
 }
 function startPomodoro() {
   if (pomodoroRemaining.value <= 0) data.pomodoro.remainingSeconds = durationFor(data.pomodoro.mode)

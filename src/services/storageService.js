@@ -162,7 +162,7 @@ export function downloadBackup(data) {
   const url = URL.createObjectURL(blob)
   const anchor = document.createElement('a')
   anchor.href = url
-  anchor.download = `enem-study-backup-${new Date().toISOString().slice(0, 10)}.json`
+  anchor.download = `ritmo-enem-backup-${new Date().toISOString().slice(0, 10)}.json`
   document.body.append(anchor)
   anchor.click()
   anchor.remove()
