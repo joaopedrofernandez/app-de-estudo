@@ -198,18 +198,15 @@ function executePendingAction() {
           <div class="data-storage-count"><span>Itens de estudo salvos</span><b>{{ storageSummary }}</b></div><button
             class="data-action-button" type="button" @click="exportData"><span class="data-action-icon">
               <Download :size="17" />
-            </span><span><b>Exportar dados</b><small>Baixar um backup JSON</small></span><span
-              class="data-action-arrow">→</span></button><label class="data-action-button import-action"><span
+            </span><span><b>Exportar dados</b><small>Baixar um backup JSON</small></span></button><label class="data-action-button import-action"><span
               class="data-action-icon">
               <Upload :size="17" />
             </span><span><b>Importar backup</b><small>Validar e restaurar um arquivo JSON</small></span><input
-              class="visually-hidden" type="file" accept="application/json,.json" @change="readImport" /><span
-              class="data-action-arrow">→</span></label>
+              class="visually-hidden" type="file" accept="application/json,.json" @change="readImport" /></label>
           <div class="settings-danger-zone"><span>ÁREA DE CUIDADO</span><button class="data-action-button danger-action"
               type="button" @click="pendingAction = 'clear'"><span class="data-action-icon">
                 <CloudOff :size="17" />
-              </span><span><b>Apagar dados locais</b><small>Remove tudo deste dispositivo</small></span><span
-                class="data-action-arrow">→</span></button></div><button class="settings-logout-button" type="button"
+              </span><span><b>Apagar dados locais</b><small>Remove tudo deste dispositivo</small></span></button></div><button class="settings-logout-button" type="button"
             @click="signOut">
             <LogOut :size="16" /> Sair da conta
           </button>

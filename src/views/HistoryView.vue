@@ -1,6 +1,6 @@
 <script setup>
 import { computed, ref } from 'vue'
-import { ArrowDownRight, ArrowUpRight, BarChart3, BookOpen, CalendarDays, Clock3, FilePenLine, Target, Trophy } from '@lucide/vue'
+import { BarChart3, BookOpen, CalendarDays, Clock3, FilePenLine, Target, Trophy } from '@lucide/vue'
 import { formatDuration, localDateKey, useStudyData } from '../composables/useStudyData.js'
 import { subjectAreas } from '../services/storageService.js'
 

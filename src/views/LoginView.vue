@@ -1,7 +1,7 @@
 <script setup>
 import { ref } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { ArrowRight, Eye, EyeOff, GraduationCap, LockKeyhole, Mail, Sparkles } from '@lucide/vue'
+import { Check, Eye, EyeOff, GraduationCap, LockKeyhole, Mail } from '@lucide/vue'
 import { login } from '../services/authService.js'
 
 const route = useRoute()
@@ -37,22 +37,27 @@ async function submit() {
           <GraduationCap :size="23" />
         </span>ENEM <b>Study</b></div>
       <div class="login-illustration" aria-hidden="true">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="study-note note-top"><span></span><i></i><i></i><i></i></div>
-        <div class="study-graph">
-          <div class="graph-tick"></div>
-          <div class="graph-tick"></div>
-          <div class="graph-tick"></div>
-          <div class="graph-line"></div><span class="graph-point point-a"></span><span
-            class="graph-point point-b"></span><span class="graph-point point-c"></span>
+        <div class="cover-card">
+          <div class="cover-card-head">
+            <span class="eyebrow">PLANO DE HOJE</span>
+            <span class="cover-card-count">1 de 3</span>
+          </div>
+          <ul class="cover-list">
+            <li class="cover-item-done">
+              <span class="cover-check"><Check :size="13" /></span>
+              <span><b>Matemática</b><small>45 min de foco</small></span>
+            </li>
+            <li>
+              <span class="cover-check"></span>
+              <span><b>Redação</b><small>Escrever e revisar</small></span>
+            </li>
+            <li>
+              <span class="cover-check"></span>
+              <span><b>Questões</b><small>20 questões do dia</small></span>
+            </li>
+          </ul>
+          <div class="cover-progress"><i></i></div>
         </div>
-        <div class="book-shape">
-          <BookOpenIcon />
-        </div>
-        <div class="study-note note-bottom"><span></span><i></i><i></i></div>
-        <div class="spark spark-one">✦</div>
-        <div class="spark spark-two">✧</div>
       </div>
       <div class="login-aside-copy"><span class="eyebrow">UM DIA DE CADA VEZ</span>
         <h2>Seu futuro começa no próximo <em>passo.</em></h2>
@@ -63,11 +68,18 @@ async function submit() {
     </section>
     <section class="login-main">
       <div class="login-form-wrap">
-        <div class="login-form-heading"><span class="login-mobile-brand"><span class="brand-mark">
+        <div class="login-mobile-cover">
+          <div class="login-mobile-brand"><span class="brand-mark">
               <GraduationCap :size="22" />
-            </span>ENEM <b>Study</b></span><span class="form-kicker">
-            <Sparkles :size="14" /> QUE BOM TER VOCÊ DE VOLTA
-          </span>
+            </span>ENEM <b>Study</b></div>
+          <div class="login-mobile-cover-row">
+            <div><span class="eyebrow">UM DIA DE CADA VEZ</span>
+              <p>Seu espaço de estudos, do seu jeito.</p>
+            </div>
+            <div class="login-cover-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+        <div class="login-form-heading"><span class="form-kicker">QUE BOM TER VOCÊ DE VOLTA</span>
           <h1>Continue de onde <span>parou.</span></h1>
           <p>Acesse seu espaço pessoal de estudos.</p>
         </div>
@@ -91,9 +103,7 @@ async function submit() {
           </div>
           <p v-if="error" class="form-error" role="alert">{{ error }}</p>
           <button class="button button-primary login-submit" type="submit" :disabled="loading">{{ loading ? 'Entrando…'
-            : 'Entrar na minha conta' }}
-            <ArrowRight v-if="!loading" :size="18" />
-          </button>
+            : 'Entrar na minha conta' }}</button>
         </form>
         <p class="login-footnote">
           <LockKeyhole :size="14" /> Seus estudos são pessoais e ficam salvos neste dispositivo.
@@ -103,8 +113,3 @@ async function submit() {
     </section>
   </main>
 </template>
-
-<script>
-const BookOpenIcon = { template: '<svg viewBox="0 0 80 64" fill="none" aria-hidden="true"><path d="M40 15C29 6 15 9 7 14v37c12-6 23-3 33 5V15Z" fill="currentColor" opacity=".24"/><path d="M40 15c11-9 25-6 33-1v37c-12-6-23-3-33 5V15Z" fill="currentColor" opacity=".48"/><path d="M40 15v41M15 20l15 1m-15 8 15 1m20-9 15-1m-15 9 15-1" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>' }
-export default { components: { BookOpenIcon } }
-</script>

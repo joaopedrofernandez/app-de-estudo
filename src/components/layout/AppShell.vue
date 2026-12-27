@@ -2,9 +2,9 @@
 import { computed, onMounted, onUnmounted, ref, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import {
-  AlarmClock, BookOpen, Brain, CalendarDays, ChartNoAxesCombined, Check, ChevronDown, CircleHelp,
+  AlarmClock, BookOpen, Brain, CalendarDays, ChartNoAxesCombined, Check, CircleHelp,
   ClipboardList, Compass, Download, FilePenLine, GraduationCap, Home, Library, LogOut, Menu,
-  MoreHorizontal, Plus, Settings, Sparkles, X
+  MoreHorizontal, Plus, Settings, X
 } from '@lucide/vue'
 import { useStudyData } from '../../composables/useStudyData.js'
 import { logout } from '../../services/authService.js'
@@ -132,7 +132,7 @@ watch(() => route.path, () => { moreOpen.value = false })
       </nav>
       <div class="sidebar-bottom">
         <div class="local-note"><span class="local-note-icon">
-            <Sparkles :size="16" />
+            <BookOpen :size="16" />
           </span>
           <p>Seu ritmo, suas conquistas.<small>Dados salvos neste dispositivo.</small></p>
         </div>
@@ -208,7 +208,6 @@ watch(() => route.path, () => { moreOpen.value = false })
                 <component :is="item.icon" :size="21" :stroke-width="1.8" />
               </span>
               <span>{{ item.label }}</span>
-              <ChevronDown :size="18" style="transform: rotate(-90deg)" />
             </button>
           </div>
           <button class="sheet-logout" type="button" @click="moreOpen = false; signOut()">

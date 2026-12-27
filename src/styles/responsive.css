@@ -77,18 +77,9 @@
     display: inline;
   }
 
-  .metric-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
   .subject-grid,
-  .library-link-grid,
-  .dashboard-breakdown-grid {
+  .library-link-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .quick-actions {
-    grid-template-columns: 1fr;
   }
 
   .essay-list-words {
@@ -162,12 +153,13 @@
     flex: 0 0 auto;
   }
 
-  .dashboard-grid {
-    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .85fr);
+  .home-summary {
+    grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+    gap: 12px;
   }
 
-  .bottom-grid {
-    grid-template-columns: minmax(0, 1.45fr) minmax(260px, .85fr);
+  .dashboard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .planning-intro {
@@ -278,9 +270,8 @@
 }
 
 @media (min-width: 900px) {
-  .dashboard-grid,
-  .bottom-grid {
-    grid-template-columns: minmax(0, 1.4fr) minmax(300px, .85fr);
+  .dashboard-grid {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
   }
 
   .planning-layout {
@@ -424,7 +415,7 @@
     padding: 48px clamp(32px, 6vw, 80px) 88px;
   }
 
-  .login-mobile-brand {
+  .login-mobile-cover {
     display: none;
   }
 
@@ -442,10 +433,6 @@
 }
 
 @media (min-width: 1280px) {
-  .metric-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
-
   .subject-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -473,24 +460,17 @@
     padding-left: 14px;
   }
 
-  .metric-grid {
-    gap: 10px;
+  .summary-today {
+    padding: 18px;
   }
 
-  .metric-card {
-    min-height: 142px;
-    padding: 14px;
+  .summary-cell {
+    min-height: 106px;
+    padding: 13px 14px;
   }
 
-  .metric-icon {
-    flex-basis: 32px;
-    width: 32px;
-    height: 32px;
-    border-radius: 10px;
-  }
-
-  .metric-label {
-    font-size: 11px;
+  .summary-cell strong {
+    font-size: 21px;
   }
 
   .page-intro h2 {
@@ -514,8 +494,6 @@
 
   .weekly-card,
   .today-card,
-  .quick-card,
-  .breakdown-card,
   .topics-panel,
   .subject-history,
   .planning-main,
@@ -630,14 +608,6 @@
 }
 
 @media (max-width: 350px) {
-  .metric-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .metric-card {
-    min-height: 120px;
-  }
-
   .subject-summary-grid,
   .history-metric-grid {
     grid-template-columns: 1fr;

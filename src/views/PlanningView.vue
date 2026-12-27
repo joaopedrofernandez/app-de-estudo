@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
-import { ArrowLeft, ArrowRight, CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Pencil, Plus, Trash2 } from '@lucide/vue'
+import { CalendarDays, Check, ChevronLeft, ChevronRight, Clock3, Pencil, Plus, Trash2 } from '@lucide/vue'
 import ConfirmDialog from '../components/common/ConfirmDialog.vue'
 import { createId, localDateKey, useStudyData } from '../composables/useStudyData.js'
 import { subjectAreas } from '../services/storageService.js'

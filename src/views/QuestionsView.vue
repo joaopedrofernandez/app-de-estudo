@@ -1,6 +1,6 @@
 <script setup>
 import { computed, reactive, ref } from 'vue'
-import { ArrowDownRight, ArrowUpRight, Award, BarChart3, Check, CircleHelp, ClipboardCheck, Plus, Target, Trash2 } from '@lucide/vue'
+import { Award, BarChart3, Check, CircleHelp, ClipboardCheck, Plus, Target, Trash2 } from '@lucide/vue'
 import ConfirmDialog from '../components/common/ConfirmDialog.vue'
 import { createId, localDateKey, useStudyData } from '../composables/useStudyData.js'
 import { subjectAreas } from '../services/storageService.js'
