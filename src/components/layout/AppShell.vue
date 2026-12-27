@@ -31,6 +31,11 @@ const moreItems = [
   { label: 'Biblioteca', path: '/biblioteca', icon: Library },
   { label: 'Configurações', path: '/configuracoes', icon: Settings }
 ]
+const themeColors = { light: '#f4f4f4', dark: '#0a0a0a' }
+
+function applyThemeColor(theme) {
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColors[theme] || themeColors.light)
+}
 
 const pageTitle = computed(() => ({
   home: 'Seu espaço de estudos', studies: 'Matérias', planning: 'Planejamento', writing: 'Redação',
@@ -66,6 +71,13 @@ function onStorageStatus(event) {
   if (event.detail === 'error') announce('Não foi possível salvar. O armazenamento do dispositivo pode estar cheio.')
 }
 
+function onKeydown(event) {
+  if (event.key === 'Escape') {
+    moreOpen.value = false
+    showIosGuide.value = false
+  }
+}
+
 async function installApp() {
   if (promptEvent.value) {
     promptEvent.value.prompt()
@@ -78,17 +90,20 @@ async function installApp() {
 
 onMounted(() => {
   document.documentElement.dataset.theme = data.settings.theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', data.settings.theme === 'dark' ? '#151821' : '#f7f8fa')
+  applyThemeColor(data.settings.theme)
   window.addEventListener('study-storage-status', onStorageStatus)
+  window.addEventListener('keydown', onKeydown)
 })
 onUnmounted(() => {
   clearTimeout(toastTimeout)
   window.removeEventListener('study-storage-status', onStorageStatus)
+  window.removeEventListener('keydown', onKeydown)
 })
 watch(() => data.settings.theme, (theme) => {
   document.documentElement.dataset.theme = theme
-  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#151821' : '#f7f8fa')
+  applyThemeColor(theme)
 })
+watch(() => route.path, () => { moreOpen.value = false })
 </script>
 
 <template>
@@ -104,7 +119,7 @@ watch(() => data.settings.theme, (theme) => {
       <nav class="side-nav" aria-label="Navegação principal">
         <button v-for="item in mainItems" :key="item.path" class="nav-item"
           :class="{ selected: route.path === item.path }" type="button" @click="navigate(item.path)">
-          <component :is="item.icon" :size="19" :stroke-width="1.8" /><span>{{ item.label }}</span>
+          <component :is="item.icon" :size="21" :stroke-width="1.8" /><span>{{ item.label }}</span>
           <span v-if="item.path === '/ferramentas' && activeTimer" class="live-dot"></span>
         </button>
       </nav>
@@ -112,7 +127,7 @@ watch(() => data.settings.theme, (theme) => {
       <nav class="side-nav" aria-label="Mais áreas">
         <button v-for="item in moreItems" :key="item.path" class="nav-item"
           :class="{ selected: route.path === item.path }" type="button" @click="navigate(item.path)">
-          <component :is="item.icon" :size="19" :stroke-width="1.8" /><span>{{ item.label }}</span>
+          <component :is="item.icon" :size="21" :stroke-width="1.8" /><span>{{ item.label }}</span>
         </button>
       </nav>
       <div class="sidebar-bottom">
@@ -138,13 +153,13 @@ watch(() => data.settings.theme, (theme) => {
         <div class="topbar-actions">
           <button v-if="canInstall"
             class="icon-button install-button" type="button" @click="installApp">
-            <Download :size="17" /><span>Instalar</span>
+            <Download :size="19" /><span>Instalar</span>
           </button>
           <button class="icon-button" type="button" aria-label="Configurações" @click="navigate('/configuracoes')">
-            <Settings :size="19" />
+            <Settings :size="21" />
           </button>
           <button class="icon-button logout-button" type="button" aria-label="Sair" @click="signOut">
-            <LogOut :size="18" />
+            <LogOut :size="20" />
           </button>
         </div>
       </header>
@@ -156,21 +171,52 @@ watch(() => data.settings.theme, (theme) => {
     <nav class="mobile-nav" aria-label="Navegação mobile">
       <button v-for="item in mainItems" :key="item.path" class="mobile-nav-item"
         :class="{ selected: route.path === item.path }" type="button" @click="navigate(item.path)">
-        <component :is="item.icon" :size="20" :stroke-width="1.8" /><span>{{ item.label }}</span>
+        <span class="mobile-nav-icon">
+          <component :is="item.icon" :size="23" :stroke-width="1.8" />
+        </span>
+        <span>{{ item.label }}</span>
       </button>
-      <div class="mobile-more-wrap">
-        <button class="mobile-nav-item"
-          :class="{ selected: moreItems.some((item) => item.path === route.path) || moreOpen }" type="button"
-          :aria-expanded="moreOpen" @click="moreOpen = !moreOpen">
-          <MoreHorizontal :size="21" /><span>Mais</span>
-        </button>
-        <div v-if="moreOpen" class="mobile-more-menu">
-          <button v-for="item in moreItems" :key="item.path" type="button" @click="navigate(item.path)">
-            <component :is="item.icon" :size="18" />{{ item.label }}
-          </button>
-        </div>
-      </div>
+      <button class="mobile-nav-item"
+        :class="{ selected: moreItems.some((item) => item.path === route.path) || moreOpen }" type="button"
+        aria-haspopup="dialog" :aria-expanded="moreOpen" @click="moreOpen = true">
+        <span class="mobile-nav-icon">
+          <MoreHorizontal :size="23" :stroke-width="1.8" />
+        </span>
+        <span>Mais</span>
+      </button>
     </nav>
+
+    <Transition name="sheet">
+      <div v-if="moreOpen" class="sheet-layer">
+        <div class="sheet-backdrop" @click="moreOpen = false"></div>
+        <section class="mobile-more-sheet" role="dialog" aria-modal="true" aria-label="Mais opções">
+          <span class="sheet-handle" aria-hidden="true"></span>
+          <div class="sheet-profile">
+            <span class="avatar">{{ (data.settings.displayName || 'E').slice(0, 1).toUpperCase() }}</span>
+            <span class="sheet-profile-copy">
+              <b>{{ data.settings.displayName || 'Meu perfil' }}</b>
+              <small>Conta pessoal · dados neste dispositivo</small>
+            </span>
+            <button class="icon-button sheet-close" type="button" aria-label="Fechar menu" @click="moreOpen = false">
+              <X :size="20" />
+            </button>
+          </div>
+          <div class="mobile-more-list">
+            <button v-for="item in moreItems" :key="item.path" type="button"
+              :class="{ selected: route.path === item.path }" @click="navigate(item.path)">
+              <span class="mobile-more-icon">
+                <component :is="item.icon" :size="21" :stroke-width="1.8" />
+              </span>
+              <span>{{ item.label }}</span>
+              <ChevronDown :size="18" style="transform: rotate(-90deg)" />
+            </button>
+          </div>
+          <button class="sheet-logout" type="button" @click="moreOpen = false; signOut()">
+            <LogOut :size="19" /> Sair da conta
+          </button>
+        </section>
+      </div>
+    </Transition>
 
     <Transition name="toast">
       <div v-if="toast" class="toast-message" role="status">

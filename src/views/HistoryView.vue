@@ -80,6 +80,16 @@ const weeklyAverage = computed(() => {
 function chartLabel(bar) {
   return selectedPeriod.value === 'Tudo' ? new Intl.DateTimeFormat('pt-BR', { month: 'short' }).format(bar.date).replace('.', '') : selectedPeriod.value === '7 dias' ? new Intl.DateTimeFormat('pt-BR', { weekday: 'short' }).format(bar.date).replace('.', '') : `${bar.date.getDate()}–${Math.min(bar.date.getDate() + 2, new Date(bar.date.getFullYear(), bar.date.getMonth() + 1, 0).getDate())}`
 }
+
+function chartDuration(seconds) {
+  if (!seconds) return ''
+  if (seconds < 60) return `${Math.round(seconds)}s`
+  const minutes = Math.round(seconds / 60)
+  if (minutes < 60) return `${minutes}m`
+  const hours = Math.floor(minutes / 60)
+  const rest = minutes % 60
+  return rest ? `${hours}h${String(rest).padStart(2, '0')}` : `${hours}h`
+}
 </script>
 
 <template>
@@ -128,8 +138,8 @@ function chartLabel(bar) {
         </div>
         <div v-if="filteredSessions.length" class="history-chart" role="img"
           :aria-label="`Tempo registrado ${selectedPeriod.toLowerCase()}, total ${formatDuration(totalTime)}.`">
-          <div v-for="bar in chartBars" :key="bar.key" class="history-chart-column"><span class="history-chart-value">{{
-            bar.seconds ? formatDuration(bar.seconds) : '' }}</span>
+          <div v-for="bar in chartBars" :key="bar.key" class="history-chart-column"><span class="history-chart-value"
+              :title="bar.seconds ? formatDuration(bar.seconds) : undefined">{{ chartDuration(bar.seconds) }}</span>
             <div class="history-chart-track"><i
                 :style="{ height: `${Math.max(bar.seconds ? 7 : 2, bar.seconds / maxSeconds * 100)}%` }"></i></div>
             <span>{{ chartLabel(bar) }}</span>

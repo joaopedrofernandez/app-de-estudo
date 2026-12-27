@@ -1,7 +1,7 @@
 <script setup>
 import { AlertTriangle } from '@lucide/vue'
 
-defineProps({ modelValue: { type: [Boolean, String, Object], default: false }, title: { type: String, default: 'Confirmar ação' }, message: { type: String, default: 'Deseja continuar?' }, confirmLabel: { type: String, default: 'Confirmar' }, danger: Boolean })
+defineProps({ modelValue: { type: [String, Object, Boolean], default: false }, title: { type: String, default: 'Confirmar ação' }, message: { type: String, default: 'Deseja continuar?' }, confirmLabel: { type: String, default: 'Confirmar' }, danger: Boolean })
 const emit = defineEmits(['update:modelValue', 'confirm'])
 
 function close() {

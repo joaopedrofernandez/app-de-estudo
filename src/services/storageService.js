@@ -4,22 +4,22 @@ export const schemaVersion = 1
 export const subjectAreas = [
   {
     name: 'Linguagens, Códigos e suas Tecnologias',
-    color: '#7f78e8',
+    color: 'var(--text)',
     subjects: ['Português', 'Literatura', 'Interpretação de texto', 'Gramática', 'Língua estrangeira', 'Artes', 'Educação Física', 'Tecnologias da Comunicação']
   },
   {
     name: 'Matemática e suas Tecnologias',
-    color: '#e6a245',
+    color: 'var(--text-soft)',
     subjects: ['Matemática básica', 'Aritmética', 'Frações', 'Razão e proporção', 'Regra de três', 'Porcentagem', 'Equações', 'Funções', 'Geometria plana', 'Geometria espacial', 'Geometria analítica', 'Estatística', 'Probabilidade', 'Análise combinatória', 'Matemática financeira', 'Progressões']
   },
   {
     name: 'Ciências da Natureza e suas Tecnologias',
-    color: '#5dba9b',
+    color: 'var(--text-faint)',
     subjects: ['Biologia', 'Química', 'Física']
   },
   {
     name: 'Ciências Humanas e suas Tecnologias',
-    color: '#e67c76',
+    color: 'var(--text-soft)',
     subjects: ['História', 'Geografia', 'Filosofia', 'Sociologia']
   }
 ]
